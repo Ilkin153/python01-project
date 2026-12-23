@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    <title>Furni Free Bootstrap 5 Template for Furniture and Interior Design Websites by Untree.co </title>
+{% endblock %} 
+
+{% block extra_css %}
+    <style>
+        .shop-review .reviewer-img img {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .shop-review .review-content {
+            border: 1px solid #ddd;
+        }
+
+        .shop-review h2 {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .separation-line {
+            height: 1px;
+            background-color: #ddd;
+            margin: 50px 0;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- Start Shop Detail Section -->
+
+    <section class="shop-detail">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Main Product Image -->
+                <div class="col-lg-6">
+                    <div class="shop-detail-img">
+                        <img src="{% static 'images/product-1.png' %}" alt="Modern Chair" class="img-fluid main-image">
+                    </div>
+                    <!-- Related Images -->
+                    <div class="related-images mt-4">
+                        <div class="row g-2">
+                            <div class="col-3">
+                                <img src="{% static 'images/product-1.png' %}" alt="Related Image 1" class="img-fluid">
+                            </div>
+                            <div class="col-3">
+                                <img src="{% static 'images/product-1.png' %}" alt="Related Image 2" class="img-fluid">
+                            </div>
+                            <div class="col-3">
+                                <img src="{% static 'images/product-1.png' %}" alt="Related Image 3" class="img-fluid">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Details -->
+                <div class="col-lg-6">
+                    <div class="shop-detail-content">
+                        <h2>Modern Chair</h2>
+                        <p class="price">$120.00</p>
+                        <p class="mb-4">
+                            Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada.
+                            Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
+                            Pellentesque habitant morbi tristique sen.
+                        </p>
+                        <!-- Add to Cart Form -->
+                        <form action="#" class="row g-3">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" value="1" min="1"
+                                    style="width: 60px; text-align: center;">
+                            </div>
+                            <div class="col-auto">
+                                <!-- add to wishlist -->
+                                <button class="btn btn-light"><span class="fa fa-heart"></span></button>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="fa fa-shopping-cart"></span> Add to Cart
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- End Shop Detail Section -->
+
+    <!-- Start Separation line -->
+    <div class="separation-line"></div>
+    <!-- End Separation line -->
+
+    <!-- Start Shop Review Section -->
+
+    <section class="shop-review">
+        <div class="container">
+            <div class="row">
+                <!-- Customer Reviews Section -->
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Customer Reviews</h2>
+                    <div class="review-wrap">
+                        <div class="review mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="reviewer-img me-3">
+                                    <img src="{% static 'images/person_1.jpg' %}" alt="John Doe" class="img-fluid rounded-circle"
+                                        style="width: 50px; height: 50px;">
+                                </div>
+                                <h4 class="mb-0">John Doe</h4>
+                            </div>
+                            <div class="review-content bg-light p-3 rounded">
+                                <p class="mb-0">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis
+                                    nisl dapibus
+                                    malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor
+                                    tristique. Pellentesque habitant morbi tristique sen.</p>
+                            </div>
+                        </div>
+                        <div class="review mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="reviewer-img me-3">
+                                    <img src="{% static 'images/person_2.jpg' %}" alt="Jane Smith" class="img-fluid rounded-circle"
+                                        style="width: 50px; height: 50px;">
+                                </div>
+                                <h4 class="mb-0">Jane Smith</h4>
+                            </div>
+                            <div class="review-content bg-light p-3 rounded">
+                                <p class="mb-0">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis
+                                    nisl dapibus
+                                    malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor
+                                    tristique. Pellentesque habitant morbi tristique sen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Write a Review Section -->
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Write a Review</h2>
+                    <form action="#" class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="col-12">
+                            <textarea name="" id="" cols="30" rows="5" class="form-control"
+                                placeholder="Write your review"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary w-100">Submit Review</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

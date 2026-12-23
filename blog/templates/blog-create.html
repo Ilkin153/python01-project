@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}
+	<title>Furni Free Bootstrap 5 Template for Furniture and Interior Design Websites by Untree.co </title>
+{% endblock %}
+
+{% block content %}
+		
+        <!-- Start Blog Create Section -->
+        <section class="blog-create py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <form action="#" class="row g-3">
+                            <div class="col-12">
+                                <label for="title" class="form-label">Title</label>
+                                <input type="text" class="form-control" id="title" placeholder="Title">
+                            </div>
+                            <div class="col-12">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" rows="3" placeholder="Description"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="content" class="form-label">Category</label>
+                                <select id="category" class="form-select">
+                                    <option selected>Choose...</option>
+                                    <option value="1">Category 1</option>
+                                    <option value="2">Category 2</option>
+                                    <option value="3">Category 3</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="image" class="form-label">Image</label>
+                                <input type="file" class="form-control" id="image">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Create</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+		
+{% endblock %}

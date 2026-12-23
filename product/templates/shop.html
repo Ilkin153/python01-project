@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+	<title>Furni Free Bootstrap 5 Template for Furniture and Interior Design Websites by Untree.co </title>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+		.pagination .page-link {
+			border-radius: 10px;
+			margin: 0 5px;
+			transition: all 0.3s ease-in-out;
+			color: #333;
+			font-weight: 600;
+			box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		.pagination .page-link:hover {
+			background-color: #007bff;
+			color: white;
+			box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.3);
+		}
+
+		.pagination .active .page-link {
+			background-color: #007bff;
+			color: white;
+			border-color: #007bff;
+			box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.3);
+		}
+
+		.category-sidebar {
+			/* background-color: #f9f9f9; */
+			/* Light background */
+			border: 1px solid #ddd;
+			/* Subtle border */
+			border-radius: 8px;
+			/* Rounded corners */
+			padding: 20px;
+			/* Inner spacing */
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			/* Slight shadow */
+		}
+
+		.category-sidebar h4 {
+			font-size: 18px;
+			/* Larger heading */
+			font-weight: bold;
+			/* Bold text */
+			color: #333;
+			/* Darker color for contrast */
+			margin-bottom: 16px;
+			/* Space below heading */
+			text-transform: uppercase;
+			/* All caps */
+		}
+
+		.category-sidebar ul {
+			list-style: none;
+			/* Remove default bullets */
+			padding: 0;
+			/* Remove padding */
+			margin: 0;
+			/* Remove margin */
+		}
+
+		.category-sidebar ul li {
+			margin-bottom: 8px;
+			/* Spacing between items */
+		}
+
+		.category-sidebar ul li a {
+			display: block;
+			/* Make the link a block element */
+			padding: 10px 12px;
+			/* Add padding for a clickable area */
+			color: #555;
+			/* Neutral text color */
+			text-decoration: none;
+			/* Remove underline */
+			border-radius: 6px;
+			/* Rounded edges for hover effect */
+			transition: all 0.3s ease;
+			/* Smooth hover transition */
+		}
+
+		.category-sidebar ul li a:hover {
+			background-color: #3b5d50;
+			/* Highlight color */
+			color: #fff;
+			/* White text on hover */
+			text-decoration: none;
+			/* Keep text clean */
+		}
+	</style>
+{% endblock %}
+
+{% block content %}
+
+	<div class="untree_co-section product-section before-footer-section">
+		<div class="container">
+			<div class="row">
+
+				<!-- Start Sidebar -->
+				<div class="col-12 col-md-4 col-lg-3 mb-5">
+					<div class="category-sidebar">
+						<h4 class="mb-4">Filter by Category</h4>
+						<ul class="list-unstyled">
+							<li><a href="#" class="d-block py-2">All Products</a></li>
+
+							<li>
+								<a href="#" class="d-block py-2 category-toggle" data-target="#chairsSub">
+									<span class="toggle-icon">➕</span> Chairs
+								</a>
+								<ul id="chairsSub" class="collapse list-unstyled ps-3">
+									<li><a href="#" class="d-block py-1">Office Chairs</a></li>
+									<li><a href="#" class="d-block py-1">Dining Chairs</a></li>
+									<li><a href="#" class="d-block py-1">Recliners</a></li>
+									<li><a href="#" class="d-block py-1">Armchairs</a></li>
+								</ul>
+							</li>
+
+							<li>
+								<a href="#" class="d-block py-2 category-toggle" data-target="#tablesSub">
+									<span class="toggle-icon">➕</span> Tables
+								</a>
+								<ul id="tablesSub" class="collapse list-unstyled ps-3">
+									<li><a href="#" class="d-block py-1">Coffee Tables</a></li>
+									<li><a href="#" class="d-block py-1">Dining Tables</a></li>
+									<li><a href="#" class="d-block py-1">Side Tables</a></li>
+									<li><a href="#" class="d-block py-1">Work Desks</a></li>
+								</ul>
+							</li>
+
+							<li>
+								<a href="#" class="d-block py-2 category-toggle" data-target="#sofasSub">
+									<span class="toggle-icon">➕</span> Sofas
+								</a>
+								<ul id="sofasSub" class="collapse list-unstyled ps-3">
+									<li><a href="#" class="d-block py-1">Sectional Sofas</a></li>
+									<li><a href="#" class="d-block py-1">Loveseats</a></li>
+									<li><a href="#" class="d-block py-1">Sofa Beds</a></li>
+									<li><a href="#" class="d-block py-1">Chaise Lounges</a></li>
+								</ul>
+							</li>
+
+							<li>
+								<a href="#" class="d-block py-2 category-toggle" data-target="#lightingSub">
+									<span class="toggle-icon">➕</span> Lighting
+								</a>
+								<ul id="lightingSub" class="collapse list-unstyled ps-3">
+									<li><a href="#" class="d-block py-1">Ceiling Lights</a></li>
+									<li><a href="#" class="d-block py-1">Table Lamps</a></li>
+									<li><a href="#" class="d-block py-1">Floor Lamps</a></li>
+									<li><a href="#" class="d-block py-1">Wall Lights</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<!-- JavaScript to Handle Toggle Effect and Icons -->
+				<script>
+					document.addEventListener("DOMContentLoaded", function () {
+						let toggles = document.querySelectorAll(".category-toggle");
+
+						toggles.forEach(toggle => {
+							toggle.addEventListener("click", function (event) {
+								event.preventDefault();
+								let target = document.querySelector(this.getAttribute("data-target"));
+								let icon = this.querySelector(".toggle-icon");
+
+								if (target.classList.contains("show")) {
+									target.classList.remove("show"); // Close subcategory
+									icon.textContent = "➕"; // Change icon to plus
+								} else {
+									target.classList.add("show"); // Open subcategory
+									icon.textContent = "➖"; // Change icon to minus
+								}
+							});
+						});
+					});
+				</script>
+
+				<!-- End Sidebar -->
+
+				<!-- Start Product Grid -->
+				<div class="col-12 col-md-8 col-lg-9">
+					<div class="row">
+						<!-- Start Column 1 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-3.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Nordic Chair</h3>
+								<strong class="product-price">$50.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 1 -->
+
+						<!-- Start Column 2 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-1.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Nordic Chair</h3>
+								<strong class="product-price">$50.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 2 -->
+
+						<!-- Start Column 3 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-2.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Kruzo Aero Chair</h3>
+								<strong class="product-price">$78.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 3 -->
+
+						<!-- Start Column 4 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-3.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Ergonomic Chair</h3>
+								<strong class="product-price">$43.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 4 -->
+
+
+						<!-- Start Column 1 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-3.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Nordic Chair</h3>
+								<strong class="product-price">$50.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 1 -->
+
+						<!-- Start Column 2 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-1.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Nordic Chair</h3>
+								<strong class="product-price">$50.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 2 -->
+
+						<!-- Start Column 3 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-2.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Kruzo Aero Chair</h3>
+								<strong class="product-price">$78.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 3 -->
+
+						<!-- Start Column 4 -->
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<a class="product-item" href="#">
+								<img src="{% static 'images/product-3.png' %}" class="img-fluid product-thumbnail">
+								<h3 class="product-title">Ergonomic Chair</h3>
+								<strong class="product-price">$43.00</strong>
+
+								<span class="icon-cross">
+									<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+								</span>
+							</a>
+						</div>
+						<!-- End Column 4 -->
+					</div>
+				</div>
+				<!-- End Product Grid -->
+
+				<!-- Pagination -->
+				<div class="pagination-container d-flex justify-content-center mt-4">
+					<nav aria-label="Page navigation">
+						<ul class="pagination pagination-lg">
+
+							<li class="page-item">
+								<a class="page-link" href="?page=#" aria-label="Previous">
+									<span>&laquo;</span>
+								</a>
+							</li>
+
+							<!-- Numbered Pages -->
+							<li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+							<li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+							<li class="page-item"><a class="page-link active" href="?page=3">3</a></li>
+							<li class="page-item"><a class="page-link" href="?page=4">4</a></li>
+							<li class="page-item"><a class="page-link" href="?page=5">5</a></li>
+
+							<li class="page-item">
+								<a class="page-link" href="?page=#" aria-label="Next">
+									<span>&raquo;</span>
+								</a>
+							</li>
+
+						</ul>
+					</nav>
+				</div>
+				<!-- End Pagination -->
+			</div>
+		</div>
+	</div>
+
+{% endblock %}
